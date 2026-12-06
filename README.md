@@ -1,5 +1,117 @@
-# Vue 3 + TypeScript + Vite
+# 记单词（Windows 接手指南）
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+一个用 Vue 3 做的「记单词」桌面软件，可以打包成 Windows 的 exe 安装包。
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+这份文档是给**第一次接手这个项目的 Windows 用户**看的，照着做就行，不用懂技术名词。
+
+---
+
+## 一、先准备 Git
+
+去 https://git-scm.com/download/win 或者 https://mirrors.tuna.tsinghua.edu.cn/github-release/git-for-windows/git/ 下载 Windows 版，双击安装、一路点「下一步」即可。它是用来下载代码的。
+
+> nvm、nrm、Node、npm、pnpm 这些**都不用你手动装**，脚本会帮你检查并自动装好。
+> 另外运行脚本时，记得右键 →「以管理员身份运行」，不然 nvm 可能装不上。
+
+---
+
+## 二、下载代码
+
+在你想放项目的文件夹里，按住 `Shift` + 鼠标右键 → 点「在此处打开 PowerShell 窗口」，粘贴这行回车：
+
+```
+git clone https://github.com/franksix/word-memo_vue3.git
+```
+
+它会下载一个叫 `word-memo_vue3` 的文件夹。然后进去：
+
+```
+cd word-memo_vue3
+```
+
+---
+
+## 三、双击脚本配环境
+
+在 `word-memo_vue3` 文件夹里找到 **`setup-windows.bat`**，**右键 → 以管理员身份运行**。
+
+脚本会先列出一张环境清单，然后一项一项自动检查、自动安装：
+
+| 顺序 | 检查什么 | 它负责干嘛 |
+|---|---|---|
+| 1 | nvm | 管理 Node 版本的小工具 |
+| 2 | nrm | 切换国内/国外下载源的小工具 |
+| 3 | Node.js | 运行软件必须的环境（优先装 20.20.2） |
+| 4 | npm | 装软件包的工具（装 Node 会自带） |
+| 5 | pnpm | 装项目依赖的工具，比 npm 快 |
+| 6 | 项目依赖 | 最后自动装好 |
+
+几点说明（都很重要）：
+
+- **全程走国内下载源**（默认用 npmmirror，连不上会自动换华为、腾讯的源）。
+- **装不上的时候脚本会停下来问你**，二选一：
+  - 输 `S` = 停下来（推荐，先检查网络再重来）
+  - 输 `K` = 跳过这一项、继续往下
+- **nvm 和 nrm 是必须的**。如果 nvm 装不上，脚本会给你一个手动下载的网址；按提示装好后，再重新双击脚本即可。
+- Node 优先装 **20.20.2**；这个版本装不上，脚本会自动换一个稳定版；都装不上才会停下来问你。
+- nvm 第一次装完，脚本会请你**重新双击一次**（Windows 要重开窗口才认新装的东西），这是正常的。
+
+看到「全部搞定」就成了。
+
+---
+
+## 四、启动软件
+
+在 `word-memo_vue3` 文件夹的地址栏输入 `cmd` 后回车，会打开命令行。输入：
+
+```
+pnpm dev
+```
+
+等几秒，软件窗口就弹出来了。
+
+---
+
+## 五、打包成 exe
+
+同样在这个命令行里输入：
+
+```
+pnpm build:win
+```
+
+等它跑完（第一次要下载组件，几分钟正常），到 `release` 文件夹里找：
+
+**`记单词 Setup 0.0.0.exe`** —— 这就是能装到 Windows 电脑上的安装包。
+
+---
+
+## 常见问题
+
+**Q：双击 bat 后一闪而过 / 提示要管理员身份？**
+右键 `setup-windows.bat` →「以管理员身份运行」。nvm 必须这样才装得上。
+
+**Q：脚本中途停下来，让我输 S 或 K，输什么？**
+网络问题就输 `S`，先停下、检查网络后重新双击；不着急就输 `K` 跳过，最后再去解决。建议先解决网络再重来，成功率更高。
+
+**Q：提示「nvm 装好了，请重新双击脚本」？**
+正常的，不是报错。重新双击一次脚本，继续后面的步骤就行。
+
+**Q：`pnpm dev` 提示找不到命令？**
+说明环境没配成功。右键 → 以管理员身份重新跑一次 `setup-windows.bat`。
+
+**Q：安装 exe 时 Windows 提示「未知发布者」？**
+正常的（没买签名证书），点「仍要运行」即可。
+
+**Q：改了代码想看效果？**
+改完保存，软件窗口会自动刷新。
+
+---
+
+## 项目是怎么组织的（想改代码再看）
+
+- `src/views/` —— 各个页面（首页、练习、管理等）
+- `src/components/` —— 弹窗、进度条等小组件
+- `src/db/` —— 词书和单词的数据存在哪
+- `src/theme/` —— 4 套配色
+- `electron/` —— 桌面软件的系统功能（通知、文件、开机自启动）
