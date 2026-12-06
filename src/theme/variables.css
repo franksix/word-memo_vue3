@@ -1,0 +1,199 @@
+/* 主题配色表：原项目 4 套风格 × 深浅模式，共 8 组色值，原样复刻。
+   每个变量的含义：
+   --surface            页面背景
+   --on-surface         主文字色
+   --surface-container  卡片/输入框底色
+   --on-surface-variant 次要文字色
+   --outline            描边/分割线
+   --primary            主题色（按钮等）
+   --on-primary         主题色上的文字
+   --primary-container  主题色浅底
+   --on-primary-container 浅底上的文字
+   --secondary          辅助色
+   --on-secondary       辅助色上的文字
+   --secondary-container 辅助色浅底
+   --on-secondary-container 浅底上的文字
+   --success            成功色（答对）
+   --on-success         成功色上的文字
+   --error              错误色（答错）
+   --on-error           错误色上的文字
+   --error-container    错误色浅底
+   --on-error-container 浅底上的文字
+   切换方式：在 <html> 上设置 data-style 和 data-mode 两个属性即可。 */
+
+:root,
+[data-style='monet'][data-mode='light'] {
+  --surface: #f2f5f1;
+  --on-surface: #2b3230;
+  --surface-container: #e6ece8;
+  --on-surface-variant: #4f5650;
+  --outline: #cfd2c8;
+  --primary: #4a7a73;
+  --on-primary: #ffffff;
+  --primary-container: #c8e0dc;
+  --on-primary-container: #0f2926;
+  --secondary: #6e7e96;
+  --on-secondary: #ffffff;
+  --secondary-container: #d8dfe8;
+  --on-secondary-container: #232b3a;
+  --success: #4f7e5d;
+  --on-success: #ffffff;
+  --error: #a85454;
+  --on-error: #ffffff;
+  --error-container: #f5d5d5;
+  --on-error-container: #4a1f1f;
+}
+
+[data-style='monet'][data-mode='dark'] {
+  --surface: #16201f;
+  --on-surface: #e4e7e1;
+  --surface-container: #2a3532;
+  --on-surface-variant: #c4c9c2;
+  --outline: #3f4643;
+  --primary: #9cc4be;
+  --on-primary: #0f2926;
+  --primary-container: #3a5b55;
+  --on-primary-container: #c8e0dc;
+  --secondary: #b0bcce;
+  --on-secondary: #232b3a;
+  --secondary-container: #444e60;
+  --on-secondary-container: #d8dfe8;
+  --success: #9cc49e;
+  --on-success: #0f2926;
+  --error: #e8a5a5;
+  --on-error: #4a1f1f;
+  --error-container: #6b3232;
+  --on-error-container: #f5d5d5;
+}
+
+[data-style='paper'][data-mode='light'] {
+  --surface: #f6f3e9;
+  --on-surface: #3e362e;
+  --surface-container: #ebe6d8;
+  --on-surface-variant: #6b6054;
+  --outline: #e0d8c8;
+  --primary: #8b6d50;
+  --on-primary: #ffffff;
+  --primary-container: #e6d5c3;
+  --on-primary-container: #332215;
+  --secondary: #a69b8a;
+  --on-secondary: #ffffff;
+  --secondary-container: #e8e0d5;
+  --on-secondary-container: #3d362d;
+  --success: #7d8b6b;
+  --on-success: #ffffff;
+  --error: #a85454;
+  --on-error: #ffffff;
+  --error-container: #f5d5d5;
+  --on-error-container: #4a1f1f;
+}
+
+[data-style='paper'][data-mode='dark'] {
+  --surface: #1e1b18;
+  --on-surface: #e8e2d8;
+  --surface-container: #2e2924;
+  --on-surface-variant: #c5bcae;
+  --outline: #4a443e;
+  --primary: #d4b594;
+  --on-primary: #3d2e18;
+  --primary-container: #584226;
+  --on-primary-container: #f0e0c8;
+  --secondary: #c9b9a6;
+  --on-secondary: #3d362d;
+  --secondary-container: #544b40;
+  --on-secondary-container: #e8e0d5;
+  --success: #a6b89a;
+  --on-success: #1e1b18;
+  --error: #e8a5a5;
+  --on-error: #4a1f1f;
+  --error-container: #6b3232;
+  --on-error-container: #f5d5d5;
+}
+
+[data-style='glacier'][data-mode='light'] {
+  --surface: #f7f8fa;
+  --on-surface: #2d333b;
+  --surface-container: #edeff2;
+  --on-surface-variant: #5b6573;
+  --outline: #d5d9e0;
+  --primary: #45526b;
+  --on-primary: #ffffff;
+  --primary-container: #d1d8e5;
+  --on-primary-container: #161d2b;
+  --secondary: #7d8a9e;
+  --on-secondary: #ffffff;
+  --secondary-container: #e0e4ea;
+  --on-secondary-container: #2d333b;
+  --success: #4d8083;
+  --on-success: #ffffff;
+  --error: #a85454;
+  --on-error: #ffffff;
+  --error-container: #f5d5d5;
+  --on-error-container: #4a1f1f;
+}
+
+[data-style='glacier'][data-mode='dark'] {
+  --surface: #13161a;
+  --on-surface: #dde1e8;
+  --surface-container: #21262d;
+  --on-surface-variant: #a7b0bd;
+  --outline: #3b424d;
+  --primary: #a4b5c9;
+  --on-primary: #1a212e;
+  --primary-container: #3a485b;
+  --on-primary-container: #d1d8e5;
+  --secondary: #8fa0b5;
+  --on-secondary: #2d333b;
+  --secondary-container: #404a58;
+  --on-secondary-container: #e0e4ea;
+  --success: #85babd;
+  --on-success: #13161a;
+  --error: #e8a5a5;
+  --on-error: #4a1f1f;
+  --error-container: #6b3232;
+  --on-error-container: #f5d5d5;
+}
+
+[data-style='peach'][data-mode='light'] {
+  --surface: #f9f6f5;
+  --on-surface: #3e3232;
+  --surface-container: #f0e9e7;
+  --on-surface-variant: #6b5b5b;
+  --outline: #e8dcd8;
+  --primary: #8c6a6a;
+  --on-primary: #ffffff;
+  --primary-container: #f0d5d5;
+  --on-primary-container: #3d1f1f;
+  --secondary: #a89992;
+  --on-secondary: #ffffff;
+  --secondary-container: #ebe2df;
+  --on-secondary-container: #423834;
+  --success: #a86c66;
+  --on-success: #ffffff;
+  --error: #a85454;
+  --on-error: #ffffff;
+  --error-container: #f5d5d5;
+  --on-error-container: #4a1f1f;
+}
+
+[data-style='peach'][data-mode='dark'] {
+  --surface: #1a1818;
+  --on-surface: #eae2e2;
+  --surface-container: #2a2525;
+  --on-surface-variant: #c7b8b8;
+  --outline: #4a3d3d;
+  --primary: #d6adad;
+  --on-primary: #3d1f1f;
+  --primary-container: #584242;
+  --on-primary-container: #f0d5d5;
+  --secondary: #c7b8b1;
+  --on-secondary: #423834;
+  --secondary-container: #584b46;
+  --on-secondary-container: #ebe2df;
+  --success: #d9a09b;
+  --on-success: #1a1818;
+  --error: #e8a5a5;
+  --on-error: #4a1f1f;
+  --error-container: #6b3232;
+  --on-error-container: #f5d5d5;
+}
