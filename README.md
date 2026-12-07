@@ -41,10 +41,10 @@ cd word-memo_vue3
 |---|---|---|
 | 1 | nvm | 管理 Node 版本的小工具 |
 | 2 | nrm | 切换国内/国外下载源的小工具 |
-| 3 | Node.js | 运行软件必须的环境（优先装 20.20.2） |
+| 3 | Node.js | 运行软件必须的环境（**必须是 22.12 及以上**，脚本装 22.23.5） |
 | 4 | npm | 装软件包的工具（装 Node 会自带） |
 | 5 | pnpm | 装项目依赖的工具，比 npm 快 |
-| 6 | 项目依赖 | 最后自动装好 |
+| 6 | Electron 主程序 + 项目依赖 | 最后自动装好，并校验 Electron 有没有真的下下来 |
 
 几点说明（都很重要）：
 
@@ -52,9 +52,11 @@ cd word-memo_vue3
 - **装不上的时候脚本会停下来问你**，二选一：
   - 输 `S` = 停下来（推荐，先检查网络再重来）
   - 输 `K` = 跳过这一项、继续往下
-- **nvm 和 nrm 是必须的**。如果 nvm 装不上，脚本会给你一个手动下载的网址；按提示装好后，再重新双击脚本即可。
-- Node 优先装 **20.20.2**；这个版本装不上，脚本会自动换一个稳定版；都装不上才会停下来问你。
+- **Node 版本必须 ≥ 22.12**：项目用的 Electron 45 明确要求这个版本，装 20.x 会在启动时报 `Electron uninstall`。脚本会自动检测，版本不够就用 nvm 装 22.23.5。
+- **脚本最后一步会专门校验 Electron 主程序**（`node_modules/electron/dist/electron.exe`）。因为 pnpm 安装时经常只装了 JS 壳、真正的 exe（约 250MB）没下下来；发现缺失会自动走国内镜像补下载。
+- 如果 nvm 装不上，脚本会给你一个手动下载的网址；按提示装好后，再重新双击脚本即可。
 - nvm 第一次装完，脚本会请你**重新双击一次**（Windows 要重开窗口才认新装的东西），这是正常的。
+- 全部装完后脚本会问你要不要**直接启动软件**，输 `Y` 回车即可。
 
 看到「全部搞定」就成了。
 
@@ -99,6 +101,15 @@ pnpm build:win
 
 **Q：`pnpm dev` 提示找不到命令？**
 说明环境没配成功。右键 → 以管理员身份重新跑一次 `setup-windows.bat`。
+
+**Q：在 PowerShell 里输入 `pnpm dev` 提示"禁止运行脚本"？**
+这是 PowerShell 的默认执行策略拦了 `pnpm.ps1`。两个办法任选其一：
+- 改用 `pnpm.cmd dev`（最省事，推荐）；
+- 或者执行一次 `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 后，就能直接用 `pnpm dev`。
+
+**Q：启动时报 `Electron uninstall`？**
+Electron 主程序（exe）没下载下来。右键 → 以管理员身份重新跑一次 `setup-windows.bat`，第 5 步会自动补下载。手动补装也可以：在项目目录打开 cmd，依次执行
+`set ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/` 和 `node node_modules/electron/install.js`。
 
 **Q：安装 exe 时 Windows 提示「未知发布者」？**
 正常的（没买签名证书），点「仍要运行」即可。
